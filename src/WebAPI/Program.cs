@@ -27,22 +27,6 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-var app = builder.Build();
-
-var seedSampleDataOnStartup = builder.Configuration.GetValue<bool>("SeedSampleDataOnStartup");
-if (seedSampleDataOnStartup)
-{
-    using var scope = app.Services.CreateScope();
-    var dbContext = scope.ServiceProvider.GetRequiredService<StudentManagementDBContext>();
-    await StudentManagementDbInitializer.SeedAsync(dbContext);
-}
-
-// Enable CORS for the client app running inside a Docker container
-//app.UseCors(options => options.WithOrigins("http://localhost:8080").AllowAnyHeader().AllowAnyMethod());
-
-//// Enable CORS for the client app running on localhost
-//app.UseCors(options => options.WithOrigins("https://localhost:7147").AllowAnyHeader().AllowAnyMethod());
-
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("ClientCors", policy =>
@@ -55,6 +39,16 @@ builder.Services.AddCors(options =>
               .AllowAnyMethod();
     });
 });
+
+var app = builder.Build();
+
+var seedSampleDataOnStartup = builder.Configuration.GetValue<bool>("SeedSampleDataOnStartup");
+if (seedSampleDataOnStartup)
+{
+    using var scope = app.Services.CreateScope();
+    var dbContext = scope.ServiceProvider.GetRequiredService<StudentManagementDBContext>();
+    await StudentManagementDbInitializer.SeedAsync(dbContext);
+}
 
 app.UseCors("ClientCors");
 
