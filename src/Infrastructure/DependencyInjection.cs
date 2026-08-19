@@ -11,7 +11,8 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructureServices(this IServiceCollection services, IConfiguration configuration)
     {
         // Setting DBContexts
-        var connectionString = configuration.GetConnectionString("DefaultConnection");
+        var connectionString = configuration.GetConnectionString("DefaultConnection")
+            ?? throw new InvalidOperationException("Connection string 'DefaultConnection' was not found. Configure it in Azure Key Vault as secret name 'ConnectionStrings--DefaultConnection'.");
         services.AddDbContext<StudentManagementDBContext>(options => options.UseNpgsql(connectionString, o => o.UseNodaTime()));
         services.AddHealthChecks().AddNpgSql(connectionString, "StudentManagementDB");
 
