@@ -40,8 +40,21 @@ if (seedSampleDataOnStartup)
 // Enable CORS for the client app running inside a Docker container
 //app.UseCors(options => options.WithOrigins("http://localhost:8080").AllowAnyHeader().AllowAnyMethod());
 
-// Enable CORS for the client app running on localhost
-app.UseCors(options => options.WithOrigins("https://localhost:7147").AllowAnyHeader().AllowAnyMethod());
+//// Enable CORS for the client app running on localhost
+//app.UseCors(options => options.WithOrigins("https://localhost:7147").AllowAnyHeader().AllowAnyMethod());
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("ClientCors", policy =>
+    {
+        policy.WithOrigins(
+                "https://stlilystudentwasm01.z13.web.core.windows.net",
+                "https://localhost:7147",
+                "http://localhost:5089")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 
 app.UseSwagger();
 app.UseSwaggerUI();
