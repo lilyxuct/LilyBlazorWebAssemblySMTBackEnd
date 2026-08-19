@@ -6,7 +6,10 @@ using WebAPI.Middleware;
 var builder = WebApplication.CreateBuilder(args);
 
 var keyVaultName = builder.Configuration["KeyVaultName"];
-if (!string.IsNullOrWhiteSpace(keyVaultName))
+var hasConfiguredKeyVault = !string.IsNullOrWhiteSpace(keyVaultName)
+    && !string.Equals(keyVaultName, "your-keyvault-name", StringComparison.OrdinalIgnoreCase);
+
+if (hasConfiguredKeyVault)
 {
     builder.Configuration.AddAzureKeyVault(
         new Uri($"https://{keyVaultName}.vault.azure.net/"),
