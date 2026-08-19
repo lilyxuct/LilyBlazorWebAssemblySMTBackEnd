@@ -1,5 +1,6 @@
 using Application;
 using Azure.Identity;
+using Azure.Extensions.AspNetCore.Configuration.Secrets;
 using WebAPI.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
