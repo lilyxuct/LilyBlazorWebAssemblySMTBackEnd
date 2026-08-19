@@ -28,7 +28,6 @@ variables:
   solution: 'StudentManagement.Server.sln'
   webProject: 'src/WebAPI/WebAPI.csproj'
   azureServiceConnection: 'azureServiceConnection'
-  webAppName: 'studentmgmtlilywebassembly-dev-web'
 
 stages:
   - stage: Build
@@ -104,6 +103,6 @@ stages:
                   displayName: Deploy Web API package to Dev
                   inputs:
                     azureSubscription: $(azureServiceConnection)
-                    appName: $(webAppName)
+                    appName: 'studentmgmtlilywebassembly-dev-web'
                     appType: webAppLinux
                     package: '$(Pipeline.Workspace)/webapi/*.zip'
