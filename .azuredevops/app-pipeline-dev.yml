@@ -91,7 +91,7 @@ stages:
     dependsOn: Build
     condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
     variables:
-      keyVaultName: 'studentmgmtlilywebassembly'
+      keyVaultName: 'studentmgmtlilywebassemb'
     jobs:
       - deployment: DeployWebApiDev
         displayName: Deploy Web API (Dev)
