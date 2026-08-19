@@ -26,7 +26,7 @@ variables:
   buildConfiguration: 'Release'
   dotnetSdkVersion: '8.0.x'
   solution: 'StudentManagement.Server.sln'
-  webProject: 'src/WebApi/WebAPI.csproj'
+  webProject: 'src/WebAPI/WebAPI.csproj'
   azureServiceConnection: 'azureServiceConnection'
   webAppName: 'studentmgmtlilywebassembly-dev-web'
 
