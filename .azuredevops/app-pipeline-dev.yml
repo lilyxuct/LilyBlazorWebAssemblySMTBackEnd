@@ -28,7 +28,7 @@ variables:
   solution: 'StudentManagement.Server.sln'
   webProject: 'src/WebAPI/WebAPI.csproj'
   azureServiceConnection: 'azureServiceConnection'
-  runDatabaseMigrations: 'false'
+  runDatabaseMigrations: 'true'
 
 stages:
   - stage: Build
