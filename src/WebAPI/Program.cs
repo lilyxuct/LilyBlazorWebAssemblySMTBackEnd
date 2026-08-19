@@ -9,7 +9,7 @@ var keyVaultName = builder.Configuration["KeyVaultName"];
 var hasConfiguredKeyVault = !string.IsNullOrWhiteSpace(keyVaultName)
     && !string.Equals(keyVaultName, "your-keyvault-name", StringComparison.OrdinalIgnoreCase);
 
-if (hasConfiguredKeyVault)
+if (hasConfiguredKeyVault && !builder.Environment.IsEnvironment("Testing"))
 {
     builder.Configuration.AddAzureKeyVault(
         new Uri($"https://{keyVaultName}.vault.azure.net/"),

@@ -28,7 +28,6 @@ variables:
   solution: 'StudentManagement.Server.sln'
   webProject: 'src/WebAPI/WebAPI.csproj'
   azureServiceConnection: 'azureServiceConnection'
-  keyVaultName: 'studentmgmtlilywebassembly'
 
 stages:
   - stage: Build
@@ -90,6 +89,8 @@ stages:
     displayName: Deploy to Dev Web App
     dependsOn: Build
     condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+    variables:
+      keyVaultName: 'studentmgmtlilywebassembly'
     jobs:
       - deployment: DeployWebApiDev
         displayName: Deploy Web API (Dev)
