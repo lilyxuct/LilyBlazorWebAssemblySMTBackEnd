@@ -42,6 +42,12 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "terraform", "terraform", "{
 		terraform\variables.tf = terraform\variables.tf
 	EndProjectSection
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".azuredevops", ".azuredevops", "{0AF1535C-7EAA-4394-BA23-C174DD1D108A}"
+	ProjectSection(SolutionItems) = preProject
+		.azuredevops\app-pipeline-dev.yml = .azuredevops\app-pipeline-dev.yml
+		.azuredevops\app-pipeline-prod.yml = .azuredevops\app-pipeline-prod.yml
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
