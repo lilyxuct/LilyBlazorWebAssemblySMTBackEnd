@@ -56,6 +56,8 @@ builder.Services.AddCors(options =>
     });
 });
 
+app.UseCors("ClientCors");
+
 app.UseSwagger();
 app.UseSwaggerUI();
 
