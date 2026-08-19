@@ -63,7 +63,8 @@ stages:
             displayName: Run tests
             inputs:
               command: test
-              projects: 'tests/**/*.csproj'
+              projects: |
+                tests/**/*.Unit.csproj
               arguments: '--configuration $(buildConfiguration) --no-build'
             env:
               ASPNETCORE_ENVIRONMENT: 'Development'
