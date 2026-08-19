@@ -1,0 +1,43 @@
+trigger:
+  branches:
+    include:
+      - appmod/*
+      - develop
+      - main
+  paths:
+    include:
+      - src/*
+      - tests/*
+      - StudentManagement.Server.sln
+      - azure-pipelines.yml
+
+pr:
+  branches:
+    include:
+      - develop
+      - main
+  paths:
+    include:
+      - src/*
+      - tests/*
+      - StudentManagement.Server.sln
+      - azure-pipelines.yml
+
+stages:
+  - stage: CI
+    displayName: Build and Test
+    jobs:
+      - job: Build
+        pool:
+          vmImage: ubuntu-latest
+        steps:
+          - checkout: self
+          - task: UseDotNet@2
+            displayName: Use .NET 8 SDK
+            inputs:
+              packageType: sdk
+              version: '8.0.x'
+          - script: dotnet restore StudentManagement.Server.sln
+            displayName: Restore
+          - script: dotnet build StudentManagement.Server.sln --configuration Release --no-restore
+            displayName: Build
