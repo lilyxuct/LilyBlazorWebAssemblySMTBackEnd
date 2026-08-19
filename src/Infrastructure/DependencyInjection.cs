@@ -14,7 +14,7 @@ public static class DependencyInjection
         var connectionString = configuration.GetConnectionString("DefaultConnection")
             ?? throw new InvalidOperationException("Connection string 'DefaultConnection' was not found. Configure it in Azure Key Vault as secret name 'ConnectionStrings--DefaultConnection'.");
         services.AddDbContext<StudentManagementDBContext>(options => options.UseNpgsql(connectionString, o => o.UseNodaTime()));
-        services.AddHealthChecks().AddNpgSql(connectionString, "StudentManagementDB");
+        services.AddHealthChecks().AddNpgSql(connectionString, name: "StudentManagementDB");
 
         AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
