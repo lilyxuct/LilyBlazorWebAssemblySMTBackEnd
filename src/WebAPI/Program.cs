@@ -29,7 +29,8 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment() || app.Environment.IsStaging() || app.Environment.IsEnvironment("Testing"))
+var seedSampleDataOnStartup = builder.Configuration.GetValue<bool>("SeedSampleDataOnStartup");
+if (seedSampleDataOnStartup)
 {
     using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<StudentManagementDBContext>();
