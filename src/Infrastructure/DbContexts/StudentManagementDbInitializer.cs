@@ -8,17 +8,30 @@ public static class StudentManagementDbInitializer
 {
     public static async Task SeedAsync(StudentManagementDBContext dbContext, CancellationToken cancellationToken = default)
     {
-        if (!await dbContext.Departments.AnyAsync(cancellationToken))
+        var departmentSeedData = new[]
         {
-            dbContext.Departments.AddRange(
-                new Department { Name = "Engineering", Description = "Software engineering and platform development" },
-                new Department { Name = "Data", Description = "Data engineering and analytics" },
-                new Department { Name = "Design", Description = "Product and UX design" },
-                new Department { Name = "Marketing", Description = "Brand, campaign, and growth strategy" },
-                new Department { Name = "Finance", Description = "Financial planning and operations" },
-                new Department { Name = "Human Resources", Description = "People operations and talent management" },
-                new Department { Name = "Operations", Description = "Business operations and process improvement" },
-                new Department { Name = "Research", Description = "Applied research and innovation initiatives" });
+            new Department { Name = "Engineering", Description = "Software engineering and platform development" },
+            new Department { Name = "Data", Description = "Data engineering and analytics" },
+            new Department { Name = "Design", Description = "Product and UX design" },
+            new Department { Name = "Marketing", Description = "Brand, campaign, and growth strategy" },
+            new Department { Name = "Finance", Description = "Financial planning and operations" },
+            new Department { Name = "Human Resources", Description = "People operations and talent management" },
+            new Department { Name = "Operations", Description = "Business operations and process improvement" },
+            new Department { Name = "Research", Description = "Applied research and innovation initiatives" }
+        };
+
+        var existingDepartmentNames = await dbContext.Departments
+            .AsNoTracking()
+            .Select(d => d.Name)
+            .ToListAsync(cancellationToken);
+
+        var missingDepartments = departmentSeedData
+            .Where(seed => !existingDepartmentNames.Contains(seed.Name, StringComparer.OrdinalIgnoreCase))
+            .ToList();
+
+        if (missingDepartments.Count > 0)
+        {
+            dbContext.Departments.AddRange(missingDepartments);
 
             await dbContext.SaveChangesAsync(cancellationToken);
         }
@@ -35,6 +48,8 @@ public static class StudentManagementDbInitializer
                 return;
             }
 
+            long GetDepartmentId(int index) => departments[index % departments.Count].Id;
+
             dbContext.Students.AddRange(
                 new Student
                 {
@@ -43,7 +58,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("ava.johnson@example.com"),
                     BirthDate = new DateOnly(2001, 2, 14),
                     GitHubUsername = "ava-johnson",
-                    DepartmentId = (int)departments[0].Id
+                    DepartmentId = (int)GetDepartmentId(0)
                 },
                 new Student
                 {
@@ -52,7 +67,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("liam.nguyen@example.com"),
                     BirthDate = new DateOnly(2000, 11, 4),
                     GitHubUsername = "liam-nguyen",
-                    DepartmentId = (int)departments[1].Id
+                    DepartmentId = (int)GetDepartmentId(1)
                 },
                 new Student
                 {
@@ -61,7 +76,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("emma.martinez@example.com"),
                     BirthDate = new DateOnly(2001, 6, 23),
                     GitHubUsername = "emma-martinez",
-                    DepartmentId = (int)departments[2].Id
+                    DepartmentId = (int)GetDepartmentId(2)
                 },
                 new Student
                 {
@@ -70,7 +85,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("noah.williams@example.com"),
                     BirthDate = new DateOnly(1999, 9, 12),
                     GitHubUsername = "noah-williams",
-                    DepartmentId = (int)departments[3].Id
+                    DepartmentId = (int)GetDepartmentId(3)
                 },
                 new Student
                 {
@@ -79,7 +94,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("olivia.brown@example.com"),
                     BirthDate = new DateOnly(2002, 1, 8),
                     GitHubUsername = "olivia-brown",
-                    DepartmentId = (int)departments[4].Id
+                    DepartmentId = (int)GetDepartmentId(4)
                 },
                 new Student
                 {
@@ -88,7 +103,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("ethan.davis@example.com"),
                     BirthDate = new DateOnly(2000, 4, 2),
                     GitHubUsername = "ethan-davis",
-                    DepartmentId = (int)departments[5].Id
+                    DepartmentId = (int)GetDepartmentId(5)
                 },
                 new Student
                 {
@@ -97,7 +112,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("sophia.wilson@example.com"),
                     BirthDate = new DateOnly(2001, 10, 30),
                     GitHubUsername = "sophia-wilson",
-                    DepartmentId = (int)departments[6].Id
+                    DepartmentId = (int)GetDepartmentId(6)
                 },
                 new Student
                 {
@@ -106,7 +121,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("mason.anderson@example.com"),
                     BirthDate = new DateOnly(1998, 12, 15),
                     GitHubUsername = "mason-anderson",
-                    DepartmentId = (int)departments[7].Id
+                    DepartmentId = (int)GetDepartmentId(7)
                 },
                 new Student
                 {
@@ -115,7 +130,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("isabella.thomas@example.com"),
                     BirthDate = new DateOnly(2002, 3, 19),
                     GitHubUsername = "isabella-thomas",
-                    DepartmentId = (int)departments[0].Id
+                    DepartmentId = (int)GetDepartmentId(8)
                 },
                 new Student
                 {
@@ -124,7 +139,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("lucas.taylor@example.com"),
                     BirthDate = new DateOnly(2001, 7, 6),
                     GitHubUsername = "lucas-taylor",
-                    DepartmentId = (int)departments[1].Id
+                    DepartmentId = (int)GetDepartmentId(9)
                 },
                 new Student
                 {
@@ -133,7 +148,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("mia.moore@example.com"),
                     BirthDate = new DateOnly(2000, 5, 28),
                     GitHubUsername = "mia-moore",
-                    DepartmentId = (int)departments[2].Id
+                    DepartmentId = (int)GetDepartmentId(10)
                 },
                 new Student
                 {
@@ -142,7 +157,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("james.jackson@example.com"),
                     BirthDate = new DateOnly(1999, 8, 11),
                     GitHubUsername = "james-jackson",
-                    DepartmentId = (int)departments[3].Id
+                    DepartmentId = (int)GetDepartmentId(11)
                 },
                 new Student
                 {
@@ -151,7 +166,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("charlotte.white@example.com"),
                     BirthDate = new DateOnly(2002, 2, 5),
                     GitHubUsername = "charlotte-white",
-                    DepartmentId = (int)departments[4].Id
+                    DepartmentId = (int)GetDepartmentId(12)
                 },
                 new Student
                 {
@@ -160,7 +175,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("benjamin.harris@example.com"),
                     BirthDate = new DateOnly(2001, 1, 26),
                     GitHubUsername = "benjamin-harris",
-                    DepartmentId = (int)departments[5].Id
+                    DepartmentId = (int)GetDepartmentId(13)
                 },
                 new Student
                 {
@@ -169,7 +184,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("amelia.martin@example.com"),
                     BirthDate = new DateOnly(2000, 6, 17),
                     GitHubUsername = "amelia-martin",
-                    DepartmentId = (int)departments[6].Id
+                    DepartmentId = (int)GetDepartmentId(14)
                 },
                 new Student
                 {
@@ -178,7 +193,7 @@ public static class StudentManagementDbInitializer
                     Email = new Email("henry.thompson@example.com"),
                     BirthDate = new DateOnly(1998, 11, 9),
                     GitHubUsername = "henry-thompson",
-                    DepartmentId = (int)departments[7].Id
+                    DepartmentId = (int)GetDepartmentId(15)
                 });
 
             await dbContext.SaveChangesAsync(cancellationToken);
