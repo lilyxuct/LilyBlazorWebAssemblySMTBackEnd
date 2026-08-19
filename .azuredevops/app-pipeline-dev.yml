@@ -65,7 +65,10 @@ stages:
             inputs:
               command: test
               projects: 'tests/**/*.csproj'
-              arguments: '--configuration $(buildConfiguration) --no-build --logger trx'
+              arguments: '--configuration $(buildConfiguration) --no-build'
+            env:
+              ASPNETCORE_ENVIRONMENT: 'Development'
+              KeyVaultName: ''
 
           - task: DotNetCoreCLI@2
             displayName: Publish Web API
