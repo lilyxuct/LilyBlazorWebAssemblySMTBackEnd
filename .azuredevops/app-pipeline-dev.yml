@@ -121,9 +121,30 @@ stages:
                     RunAsPreJob: false
 
                 - script: |
+                    set -e
                     dotnet tool install --global dotnet-ef --version 8.*
                     echo "##vso[task.prependpath]$HOME/.dotnet/tools"
-                    dotnet ef database update --project src/Infrastructure/Infrastructure.csproj --startup-project src/WebAPI/WebAPI.csproj --configuration $(buildConfiguration) --connection "$(ConnectionStrings--DefaultConnection)"
+
+                    for attempt in 1 2 3 4 5; do
+                      echo "Running EF migration attempt $attempt..."
+                      if dotnet ef database update \
+                        --project src/Infrastructure/Infrastructure.csproj \
+                        --startup-project src/WebAPI/WebAPI.csproj \
+                        --context StudentManagementDBContext \
+                        --configuration $(buildConfiguration) \
+                        --connection "$(ConnectionStrings--DefaultConnection)"; then
+                        echo "EF migrations applied successfully."
+                        exit 0
+                      fi
+
+                      if [ "$attempt" -lt 5 ]; then
+                        echo "Migration attempt $attempt failed. Retrying in 15 seconds..."
+                        sleep 15
+                      fi
+                    done
+
+                    echo "EF migrations failed after 5 attempts."
+                    exit 1
                   displayName: Apply EF Core migrations
                   condition: and(succeeded(), eq(variables['runDatabaseMigrations'], 'true'))
 
