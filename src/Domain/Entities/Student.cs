@@ -15,5 +15,9 @@ public record Student : EntityBase
 
     public string GitHubUsername { get; set; } = null!;
 
-    public int DepartmentId { get; set; }
+    public long DepartmentId { get; set; }
+
+    public Department Department { get; set; } = null!;
+
+    public ICollection<Club> Clubs { get; set; } = new List<Club>();
 }

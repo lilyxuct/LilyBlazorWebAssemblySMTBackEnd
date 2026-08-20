@@ -12,6 +12,8 @@ public class StudentManagementDBContext : DbContext
 
     public DbSet<Department> Departments => Set<Department>();
 
+    public DbSet<Club> Clubs => Set<Club>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());

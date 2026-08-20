@@ -42,5 +42,14 @@ public class StudentConfiguration : IEntityTypeConfiguration<Student>
 
         builder.Property(x => x.DepartmentId)
             .IsRequired();
+
+        // Ensure explicit Department relationship mapping exists and points to DepartmentId.
+        builder.HasOne(s => s.Department)
+            .WithMany()
+            .HasForeignKey(s => s.DepartmentId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Ignore accidental shadow FK if previously introduced.
+        builder.Ignore("DepartmentId1");
     }
 }

@@ -16,7 +16,7 @@ namespace Infrastructure.Repositories
 
         public async Task<IEnumerable<Student>> GetAll()
         {
-            return await _dbContext.Students.ToListAsync();
+            return await _dbContext.Students.OrderByDescending(x => x.Id).ToListAsync();
         }
 
         public async Task<Student?> GetById(long id)
